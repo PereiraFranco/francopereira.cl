@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Todo sale de este mismo sitio. Los estilos en línea quedan permitidos por las barras del categorizador (style="--v:..."). -->
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+	<link rel="canonical" href="https://francopereira.cl/">
+	<title>Franco Pereira — ingeniero de software, backend y datos</title>
+	<meta name="description" content="Ingeniero de software con experiencia en Django, PostgreSQL, pipelines de datos en Google Cloud y plugins para WooCommerce. Proyectos con demo en vivo, firmware para ESP32, IA local y un home lab con Proxmox.">
+	<meta name="color-scheme" content="light dark">
+	<link rel="stylesheet" href="estilos.css">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232346A0'/%3E%3Cpath d='M8 9h16M8 15h16M8 21h10' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+	<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+	<header class="cabecera">
+		<div class="marco cabecera__fila">
+			<a class="marca" href="#inicio">Franco Pereira</a>
+			<nav aria-label="Secciones">
+				<ul class="menu">
+					<li><a href="#experiencia">Experiencia</a></li>
+					<li><a href="#proyectos">Proyectos</a></li>
+					<li><a href="#otros">Otros proyectos</a></li>
+					<li><a href="#metodo">Cómo trabajo</a></li>
+					<li><a href="#contacto">Contacto</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main id="contenido">
+		<section class="portada" id="inicio">
+			<div class="marco portada__fila">
+				<div class="portada__texto">
+					<h1>Franco Pereira</h1>
+					<p class="portada__rol">Ingeniero de software, backend y datos</p>
+					<p class="portada__parrafo">
+						Escribo backend en Python y PHP, con datos en PostgreSQL, MySQL y BigQuery. He
+						trabajado en una plataforma SaaS multiempresa en Django, en permisos, seguridad,
+						auditoría y operación en Google Cloud, y durante dos años en pipelines de datos.
+						En proyectos propios he desarrollado plugins para WooCommerce (uno de ellos en
+						producción) y firmware para ESP32, y administro un servidor Proxmox en casa.
+					</p>
+					<div class="botones">
+						<a class="boton boton--principal" href="#proyectos">Ver los proyectos</a>
+						<a class="boton" data-demo="pos" href="#demo">Probar la demo en vivo</a>
+						<a class="boton boton--suave" href="Franco-Pereira-CV.pdf">CV en PDF</a>
+					</div>
+				</div>
+
+				<!-- La ficha técnica va en una hoja de cuaderno: es lo primero que
+				     busca un reclutador. -->
+				<aside class="ficha" aria-labelledby="ficha-titulo">
+					<h2 id="ficha-titulo" class="ficha__titulo">Ficha técnica</h2>
+					<dl class="ficha__lista">
+						<div><dt>Lenguajes</dt><dd>Python, PHP, SQL, JavaScript, C#, Java</dd></div>
+						<div><dt>Backend</dt><dd>Django, API REST, WordPress y WooCommerce</dd></div>
+						<div><dt>Datos</dt><dd>PostgreSQL, MySQL, BigQuery, MongoDB, Pandas, PyArrow</dd></div>
+						<div><dt>Cloud</dt><dd>Google Cloud: Cloud Run, Scheduler, Storage, Monitoring, IAM</dd></div>
+						<div><dt>DevOps</dt><dd>Docker, GitLab, Terraform básico, Proxmox, Nginx</dd></div>
+						<div><dt>Calidad</dt><dd>unittest, Playwright, pruebas de punta a punta por HTTP</dd></div>
+						<div><dt>Seguridad</dt><dd>RBAC, aislamiento multi-tenant, auditoría, XSS y TOCTOU</dd></div>
+						<div><dt>IoT e IA</dt><dd>ESP32, ESPHome, Home Assistant, Whisper, Ollama</dd></div>
+					</dl>
+				</aside>
+			</div>
+		</section>
+
+		<section class="experiencia" id="experiencia" aria-labelledby="experiencia-titulo">
+			<div class="marco">
+				<h2 id="experiencia-titulo">Experiencia</h2>
+
+				<ol class="trayecto">
+					<li class="trayecto__paso">
+						<p class="trayecto__fecha"><time datetime="2026-07">Julio</time> a <time datetime="2026-10">octubre de 2026</time></p>
+						<div class="trayecto__cuerpo">
+							<h3>Ingeniero de software</h3>
+							<p class="trayecto__lugar">Gobierna Tus Datos</p>
+							<p>Una plataforma SaaS multiempresa en producción, en Django y PostgreSQL sobre Google Cloud.</p>
+							<ul>
+								<li>Permisos por rol y módulo, administración de roles por organización e invariantes de integridad llevados a la base de datos.</li>
+								<li>Seguridad: datos sensibles visibles solo con permiso y cerrados por defecto, alta de usuarios por invitación con límite de intentos, cierre de vulnerabilidades XSS y TOCTOU, validaciones entre organizaciones y auditoría en más de 100 operaciones.</li>
+								<li>Operación: despliegue con una cuenta de servicio impersonada, 14 políticas de alerta en Cloud Monitoring y la salida a producción con validaciones previas, runbook y verificación posterior.</li>
+								<li>Más de 500 pruebas automatizadas y una suite de punta a punta con Playwright.</li>
+							</ul>
+						</div>
+					</li>
+					<li class="trayecto__paso">
+						<p class="trayecto__fecha"><time datetime="2024-08">Agosto de 2024</time> a <time datetime="2025-08">agosto de 2025</time></p>
+						<div class="trayecto__cuerpo">
+							<h3>Data engineer</h3>
+							<p class="trayecto__lugar">Adelco</p>
+							<p>A cargo de los pipelines ETL en Python que llevan datos de BUK, PostgreSQL y MongoDB a BigQuery.</p>
+							<ul>
+								<li>Una API para ejecutar consultas dinámicas en BigQuery con paginación, y un servicio de ingesta automática de archivos CSV.</li>
+								<li>Servicios en Docker publicados en Artifact Registry y Cloud Run, con ejecuciones programadas en Cloud Scheduler, y cambios de permisos y despliegues en Terraform.</li>
+								<li>Despliegues a producción con GitLab, junto a los equipos de Arquitectura y Analytics.</li>
+							</ul>
+						</div>
+					</li>
+					<li class="trayecto__paso">
+						<p class="trayecto__fecha"><time datetime="2023-08">Agosto de 2023</time> a <time datetime="2024-07">julio de 2024</time></p>
+						<div class="trayecto__cuerpo">
+							<h3>Data engineer</h3>
+							<p class="trayecto__lugar">AcidLabs, en un proyecto para Adelco</p>
+							<p>Pipelines ETL con Pandas, PyArrow y las librerías de Google Cloud: esquemas estructurados, salida en Parquet, despliegue en Cloud Run, pruebas unitarias y logging.</p>
+						</div>
+					</li>
+				</ol>
+
+				<p class="estudios">
+					Ingeniero en Computación e Informática, Universidad Andrés Bello (2018 a 2022).
+					Técnico en Telecomunicaciones. Inglés intermedio alto.
+				</p>
+			</div>
+		</section>
+
+		<!-- Proyecto 1 -->
+		<section class="caso" id="proyectos" aria-labelledby="pos-titulo">
+			<div class="marco">
+				<header class="caso__cabeza">
+					<p class="caso__tipo">En producción</p>
+					<h2 id="pos-titulo">Plugin de punto de venta para WooCommerce</h2>
+					<p class="caso__lead">
+						Un plugin en PHP que suma a WooCommerce la venta en mostrador con lector de código
+						de barras, las ventas a crédito por cliente, las compras a proveedores, el corte de
+						caja y los reportes de utilidad. Cada venta es un pedido real de WooCommerce, así que
+						el stock, los impuestos y los informes siguen funcionando sin duplicar datos.
+					</p>
+				</header>
+
+				<div class="caso__grilla">
+					<div class="caso__texto">
+						<h3>Lo difícil, y cómo lo resolví</h3>
+						<dl class="problemas">
+							<div>
+								<dt>Saldos de crédito que no se desincronizan</dt>
+								<dd>La deuda de cada cliente sale de un libro de movimientos con signo (venta a crédito, préstamo, abono, ajuste), no de un saldo guardado. Los abonos se aplican a las ventas más antiguas, y cuando una queda pagada su pedido cambia de estado solo.</dd>
+							</div>
+							<div>
+								<dt>Márgenes históricos que no cambian con el costo de hoy</dt>
+								<dd>Cada línea de venta guarda el costo del producto en ese momento. Y el producto guarda dos costos, el pagado y el de lista: con uno solo, el descuento del proveedor se aplicaba sobre el descuento anterior en cada compra.</dd>
+							</div>
+							<div>
+								<dt>Reportes que aguantan miles de pedidos</dt>
+								<dd>Consultas directas a las líneas de pedido y al catálogo en vez de cargar un objeto por pedido o por producto. La pantalla de 500 productos daba error 500 en un hosting compartido; ahora se arma con 3 consultas.</dd>
+							</div>
+							<div>
+								<dt>Un corte de caja exacto</dt>
+								<dd>Cada movimiento de efectivo (ventas, abonos, préstamos, retiros, devoluciones, redondeo) entra con su fecha al cálculo de lo que debe haber en caja. Una venta puede fecharse hacia atrás, nunca hacia adelante, para que no se esconda del corte del día.</dd>
+							</div>
+						</dl>
+					</div>
+
+					<div class="caso__lado">
+						<figure class="captura">
+							<img src="img/pos-vender.png" width="1440" height="900" alt="Pantalla Vender: carrito con cinco productos, cliente, descuento y formas de pago" loading="lazy">
+							<figcaption>Vender: con lector de código de barras o con la cámara del teléfono.</figcaption>
+						</figure>
+						<figure class="captura">
+							<img src="img/pos-reportes.png" width="1440" height="900" alt="Reportes del mes: ventas, ingresos, costo, ganancia bruta, gastos, utilidad y ventas a crédito" loading="lazy">
+							<figcaption>Reportes: cada cifra cuadra con los pedidos y con el corte de caja.</figcaption>
+						</figure>
+						<a class="codigo" href="https://github.com/PereiraFranco/pos-y-catalogo-woocommerce">Código en GitHub</a>
+					</div>
+				</div>
+
+				<ul class="datos" aria-label="En números">
+					<li><strong>API REST</strong> de 12 rutas y 33 acciones del panel, todas con permiso y protección CSRF</li>
+					<li><strong>8 tablas propias</strong> y el resto sobre el modelo de WooCommerce, compatible con HPOS</li>
+					<li><strong>89 errores documentados</strong> con su causa y su regla, para no repetirlos</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- Proyecto 2 -->
+		<section class="caso caso--alterno" id="demo" aria-labelledby="demo-titulo">
+			<div class="marco">
+				<header class="caso__cabeza">
+					<p class="caso__tipo">Demo abierta</p>
+					<h2 id="demo-titulo">Demo pública multiusuario con datos aislados</h2>
+					<p class="caso__lead">
+						El punto de venta suponía una sola tienda y un dueño de confianza. Para mostrarlo, lo
+						abrí a cualquiera en internet: un clic crea una cuenta temporal con una tienda de
+						ejemplo, y cada visitante ve solo lo suyo. Todo se borra cada día a las 04:00.
+					</p>
+				</header>
+
+				<figure class="diagrama">
+					<div class="diagrama__marco">
+						<svg viewBox="0 0 880 300" role="img" aria-labelledby="diag-titulo diag-desc">
+							<title id="diag-titulo">Cómo se aíslan dos visitantes</title>
+							<desc id="diag-desc">Cada petición sabe de qué visitante es. Con eso, las tablas propias llevan su número, los productos son copias privadas suyas y los pedidos llevan su marca. Entre los dos no hay cruce: las listas se recortan y cargar algo ajeno por su número no devuelve nada.</desc>
+
+							<g class="d-carril">
+								<rect x="10" y="20" width="860" height="110" rx="10" class="d-fondo"/>
+								<rect x="10" y="170" width="860" height="110" rx="10" class="d-fondo"/>
+							</g>
+
+							<g class="d-nodo">
+								<rect x="30" y="50" width="140" height="50" rx="8"/>
+								<text x="100" y="80" text-anchor="middle">Visitante A</text>
+								<rect x="30" y="200" width="140" height="50" rx="8"/>
+								<text x="100" y="230" text-anchor="middle">Visitante B</text>
+							</g>
+
+							<g class="d-linea">
+								<path d="M170 75 H220"/>
+								<path d="M170 225 H220"/>
+							</g>
+
+							<g class="d-nodo d-nodo--clave">
+								<rect x="220" y="50" width="160" height="50" rx="8"/>
+								<text x="300" y="72" text-anchor="middle">dueño de la</text>
+								<text x="300" y="90" text-anchor="middle">petición = A</text>
+								<rect x="220" y="200" width="160" height="50" rx="8"/>
+								<text x="300" y="222" text-anchor="middle">dueño de la</text>
+								<text x="300" y="240" text-anchor="middle">petición = B</text>
+							</g>
+
+							<g class="d-linea">
+								<path d="M380 75 H420"/>
+								<path d="M380 225 H420"/>
+							</g>
+
+							<g class="d-dato">
+								<rect x="420" y="38" width="140" height="74" rx="8"/>
+								<text x="490" y="64" text-anchor="middle" class="d-fuerte">Tablas</text>
+								<text x="490" y="84" text-anchor="middle">mipos_u12_*</text>
+								<rect x="575" y="38" width="140" height="74" rx="8"/>
+								<text x="645" y="64" text-anchor="middle" class="d-fuerte">Productos</text>
+								<text x="645" y="84" text-anchor="middle">copias, autor 12</text>
+								<rect x="730" y="38" width="125" height="74" rx="8"/>
+								<text x="792" y="64" text-anchor="middle" class="d-fuerte">Pedidos</text>
+								<text x="792" y="84" text-anchor="middle">marca 12</text>
+
+								<rect x="420" y="188" width="140" height="74" rx="8"/>
+								<text x="490" y="214" text-anchor="middle" class="d-fuerte">Tablas</text>
+								<text x="490" y="234" text-anchor="middle">mipos_u13_*</text>
+								<rect x="575" y="188" width="140" height="74" rx="8"/>
+								<text x="645" y="214" text-anchor="middle" class="d-fuerte">Productos</text>
+								<text x="645" y="234" text-anchor="middle">copias, autor 13</text>
+								<rect x="730" y="188" width="125" height="74" rx="8"/>
+								<text x="792" y="214" text-anchor="middle" class="d-fuerte">Pedidos</text>
+								<text x="792" y="234" text-anchor="middle">marca 13</text>
+							</g>
+
+							<g class="d-barrera">
+								<path d="M30 150 H850"/>
+								<rect x="300" y="138" width="280" height="24" rx="12"/>
+								<text x="440" y="155" text-anchor="middle">sin cruce entre visitantes</text>
+							</g>
+						</svg>
+					</div>
+					<figcaption>Las tres capas del aislamiento. Cada una tiene dos mitades: recortar las listas y negar la carga por número de algo ajeno.</figcaption>
+				</figure>
+
+				<div class="caso__grilla caso__grilla--pareja">
+					<div class="caso__texto">
+						<h3>Decisiones</h3>
+						<dl class="problemas">
+							<div>
+								<dt>Aislar sin reescribir el sistema</dt>
+								<dd>Todas las consultas pedían el nombre de su tabla a una sola función. Agregarle ahí el número del visitante aisló clientes, créditos, gastos y cotizaciones sin tocar ninguna consulta. Productos y pedidos, que viven en tablas compartidas de WooCommerce, se recortan por autor y por una marca, y además se niega cargarlos por número desde el POS: con ids en la URL y en la API, basta que uno se escape.</dd>
+							</div>
+							<div>
+								<dt>Que no sirva para atacar a terceros</dt>
+								<dd>El sitio solo le escribe al administrador, así que la demo no sirve para mandar correos a quien uno quiera. La tienda pública deja llenar el carrito pero no comprar. El visitante solo ve el POS: el resto del panel y de la API le responde 403.</dd>
+							</div>
+							<div>
+								<dt>Que no se pueda llenar la base</dt>
+								<dd>Antibots sin captcha (firma HMAC con tiempo mínimo y campo trampa), 3 cuentas por hora por IP guardada solo como hash, 300 cuentas activas como máximo, cupos diarios por tipo de acción y 120 peticiones por minuto.</dd>
+							</div>
+							<div>
+								<dt>Que el reinicio no deje basura</dt>
+								<dd>Una tarea diaria por tandas borra pedidos, productos, tablas y usuario de cada visitante, barre lo huérfano de un reinicio cortado a la mitad y vuelve a sembrar los productos de ejemplo de forma idempotente.</dd>
+							</div>
+						</dl>
+					</div>
+
+					<div class="caso__texto">
+						<h3>Cómo lo probé</h3>
+						<ul class="pruebas">
+							<li><strong>Como un atacante, por HTTP:</strong> abre dos cuentas reales y comprueba que la segunda no ve ni toca nada de la primera por la API, las pantallas ni los documentos. Además: robots, límite por IP, panel cerrado, correo, tienda y catálogo. 50 verificaciones.</li>
+							<li><strong>Barrido de pantallas:</strong> las 27 pantallas, en página y en ventana emergente, más cada documento que enlazan, buscando avisos de PHP y HTML descuadrado.</li>
+							<li><strong>Reinicio:</strong> dos visitantes completos, una venta del administrador y una tabla huérfana. Después del reinicio no queda nada de los visitantes y lo del administrador sigue.</li>
+							<li><strong>Entorno propio</strong> en Docker, que se levanta con un comando.</li>
+						</ul>
+
+						<aside class="etiqueta" aria-labelledby="pruebala">
+							<h3 id="pruebala">Pruébala</h3>
+							<p>Entra, registra ventas al contado y a crédito, y mira los reportes. Abre otra ventana de incógnito y comprueba que la segunda cuenta no ve nada de la primera.</p>
+							<a class="boton boton--tinta" data-demo="pos" href="#demo">Entrar a la demo</a>
+						</aside>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Proyecto 3 -->
+		<section class="caso" id="catalogo" aria-labelledby="catalogo-titulo">
+			<div class="marco">
+				<header class="caso__cabeza">
+					<p class="caso__tipo">Público</p>
+					<h2 id="catalogo-titulo">Catálogo con filtros y un categorizador medido</h2>
+					<p class="caso__lead">
+						Un catálogo de 700 productos donde solo uno de cada cuatro tenía categoría, así que
+						filtrar no servía. Hice un catálogo con filtros que no recargan la página y un
+						categorizador que propone la categoría de cada producto a partir de su nombre.
+					</p>
+				</header>
+
+				<div class="caso__grilla">
+					<div class="caso__texto">
+						<h3>Lo difícil, y cómo lo resolví</h3>
+						<dl class="problemas">
+							<div>
+								<dt>Que lo filtrado se vea igual por AJAX que en la primera carga</dt>
+								<dd>Un solo dibujo en PHP para los dos caminos, en vez de una plantilla aparte en JavaScript. Una prueba compara los dos byte a byte. Y sin JavaScript sigue funcionando: los filtros son un formulario normal.</dd>
+							</div>
+							<div>
+								<dt>Saber cuánto confiar en el categorizador</dt>
+								<dd>Le escondí la categoría a cada producto ya clasificado, uno por vez, y lo hice adivinar con lo aprendido de los demás. Con eso se fijó el umbral que muestra la pantalla.</dd>
+							</div>
+							<div>
+								<dt>La entrada de cualquiera</dt>
+								<dd>La mitad del plugin la ejecuta un anónimo. Una auditoría encontró errores 500 provocables con un enlace, y trabajo sin límite con una cadena de 5 MB o al ordenar por nombre. Corregido con validación de tipos, recorte antes de procesar, una consulta en vez de cientos y un límite por IP.</dd>
+							</div>
+						</dl>
+					</div>
+
+					<div class="caso__lado">
+						<figure class="grafico">
+							<figcaption>Aciertos según la seguridad de la propuesta, sobre 136 productos ya clasificados</figcaption>
+							<table class="barras">
+								<thead>
+									<tr><th scope="col">Seguridad</th><th scope="col">Casos</th><th scope="col">Acierto</th></tr>
+								</thead>
+								<tbody>
+									<tr><th scope="row">70 % o más</th><td>12</td><td><span class="barra" style="--v:100"></span>100 %</td></tr>
+									<tr><th scope="row">50 % o más</th><td>30</td><td><span class="barra" style="--v:100"></span>100 %</td></tr>
+									<tr><th scope="row">30 % o más</th><td>86</td><td><span class="barra" style="--v:97.7"></span>97,7 %</td></tr>
+									<tr><th scope="row">Todas</th><td>136</td><td><span class="barra barra--baja" style="--v:80.1"></span>80,1 %</td></tr>
+								</tbody>
+							</table>
+						</figure>
+						<figure class="captura">
+							<img src="img/categorizador.png" width="1440" height="900" alt="Pantalla del categorizador: cada producto sin categoría con las categorías propuestas, su seguridad y las palabras en que se basó" loading="lazy">
+							<figcaption>Cada propuesta muestra en qué palabras se basó. Nada se guarda sin que alguien lo marque.</figcaption>
+						</figure>
+						<a class="boton" data-demo="catalogo" href="#catalogo">Ver el catálogo en vivo</a>
+						<a class="codigo" href="https://github.com/PereiraFranco/pos-y-catalogo-woocommerce/tree/main/catalogo">Código en GitHub</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="otros" id="otros" aria-labelledby="otros-titulo">
+			<div class="marco">
+				<header class="caso__cabeza">
+					<h2 id="otros-titulo">Otros proyectos</h2>
+					<p class="caso__lead">Fuera de la web: hardware con ESP32, IA que corre en casa y un servidor propio.</p>
+				</header>
+
+				<article class="proyecto proyecto--grande" aria-labelledby="voz-titulo">
+					<div class="proyecto__texto">
+						<p class="caso__tipo">ESP32 e IA local</p>
+						<h3 id="voz-titulo">Asistente de voz local</h3>
+						<p>Un asistente de voz que funciona sin servicios en la nube. Un ESP32-S3 con ESPHome escucha la palabra de activación, y Home Assistant resuelve el resto con el reconocimiento de voz, la síntesis y el modelo de lenguaje corriendo en una máquina virtual Ubuntu propia. Mantiene la conversación, pone temporizadores y puede controlar otros aparatos por infrarrojo y por radio de 433 MHz.</p>
+						<dl class="problemas">
+							<div>
+								<dt>Escucha solo si hay alguien</dt>
+								<dd>Un radar LD2420 enciende la detección de la palabra de activación cuando hay presencia en la pieza, y la apaga 30 segundos después de que queda vacía.</dd>
+							</div>
+							<div>
+								<dt>Hardware propio</dt>
+								<dd>Armado en placas perforadas: micrófono I2S INMP441, amplificador MAX98357A, una pantalla OLED con una animación para cuando escucha, piensa o responde, perilla de volumen, botón para hablar, emisores y receptores infrarrojo y de 433 MHz, y sensores BME280 y de luz.</dd>
+							</div>
+							<div>
+								<dt>Depuración de firmware y electrónica</dt>
+								<dd>Las respuestas largas se cortaban porque Home Assistant cerraba el pipeline antes de que terminara el audio. El parlante sonaba con estática hasta que el amplificador quedó en silencio salvo cuando suena algo. Y el radar nunca se apagaba del todo: le entraba corriente por la línea UART, y lo resolvió un segundo transistor.</dd>
+							</div>
+						</dl>
+					</div>
+
+					<!-- El recorrido de una orden de voz es una secuencia real, por eso
+					     va numerado. -->
+					<div class="proyecto__lado">
+						<ol class="flujo" aria-label="Recorrido de una orden de voz">
+							<li><strong>ESP32-S3</strong> detecta la palabra de activación en el propio dispositivo (microWakeWord).</li>
+							<li><strong>Whisper</strong> pasa la voz a texto.</li>
+							<li><strong>Home Assistant</strong> resuelve la orden con sus intents locales, o se la pasa a un modelo en <strong>Ollama</strong>.</li>
+							<li><strong>Piper</strong> convierte la respuesta en voz y el ESP32 la reproduce.</li>
+						</ol>
+						<p class="proyecto__pila">ESPHome, Home Assistant, protocolo Wyoming, Whisper, Piper, Ollama</p>
+						<a class="codigo" href="https://github.com/PereiraFranco/asistente-voz-local">Código en GitHub</a>
+					</div>
+				</article>
+
+				<div class="proyectos">
+					<article class="proyecto" aria-labelledby="lab-titulo">
+						<p class="caso__tipo">Infraestructura</p>
+						<h3 id="lab-titulo">Home lab con Proxmox</h3>
+						<p>Un servidor en casa con varias máquinas virtuales y contenedores LXC: Home Assistant, Nginx, Ubuntu Server y AdGuard como DNS interno, con los servicios separados entre sí. El acceso remoto pasa por túneles de Cloudflare, que no necesitan abrir puertos en el router.</p>
+						<p class="proyecto__pila">Proxmox VE, LXC, Nginx, AdGuard, Cloudflared</p>
+					</article>
+
+					<article class="proyecto" aria-labelledby="aire-titulo">
+						<p class="caso__tipo">ESP32</p>
+						<h3 id="aire-titulo">Sensor de calidad del aire a batería</h3>
+						<p>Un ESP32-C6 con un BME680 a batería 18650: cada diez minutos despierta, mide, publica y vuelve a dormir apenas termina. En vez de la librería cerrada del fabricante, el índice de calidad del aire es propio: compara la resistencia del gas contra una línea base que aprende durante días cómo es el aire normal, le suma la humedad y lo suaviza con un filtro exponencial. La batería se mide con un divisor que dos transistores desconectan mientras duerme, para que no consuma.</p>
+						<a class="codigo" href="https://github.com/PereiraFranco/sensor-aire-cocina">Código en GitHub</a>
+						<p class="proyecto__pila">ESPHome, ESP-IDF, lambdas en C++, deep sleep</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="metodo" id="metodo" aria-labelledby="metodo-titulo">
+			<div class="marco">
+				<h2 id="metodo-titulo">Cómo trabajo</h2>
+				<div class="metodo__grilla">
+					<p class="metodo__lead">
+						Desarrollo apoyado en Claude Code y en agentes de IA a los que les escribo reglas
+						propias, tanto en proyectos laborales como personales. Yo decido qué se construye, cómo se modelan los datos
+						y qué cuenta como terminado. Los agentes me ayudan a escribir, revisar y probar más
+						rápido de lo que podría solo.
+					</p>
+					<dl class="metodo__lista">
+						<div>
+							<dt>Tres agentes, cada uno con su trabajo</dt>
+							<dd>Un revisor de código, un auditor de seguridad y un desarrollador que escribe la prueba antes del código. Cada uno tiene un documento con lo que tiene que mirar, lo que no tiene que reportar y cómo demostrar un hallazgo.</dd>
+						</div>
+						<div>
+							<dt>Los errores se vuelven reglas</dt>
+							<dd>Cuando algo falla, se escribe la causa y la regla que lo evita, y los agentes las leen antes de tocar nada. El plugin de punto de venta lleva 89. La última: los nombres del gráfico de ganancia por categoría se encimaban. Lo vi en la pantalla, lo corregí en las dos versiones del plugin y quedó escrito.</dd>
+						</div>
+						<div>
+							<dt>Medido, no supuesto</dt>
+							<dd>Un cambio en un cálculo empieza con una prueba que falla con el número equivocado a la vista. Una pantalla se mide en el navegador a 1440, 375 y 320 px. Las pruebas se comprueban también al revés: que fallen cuando hay un error metido a propósito.</dd>
+						</div>
+					</dl>
+				</div>
+			</div>
+		</section>
+
+		<section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+			<div class="marco contacto__fila">
+				<div>
+					<h2 id="contacto-titulo">Hablemos</h2>
+					<p>Busco un puesto de desarrollo backend o full-stack. Estoy en Maule, Chile.</p>
+				</div>
+				<ul class="contacto__lista">
+					<li><a href="Franco-Pereira-CV.pdf">Descargar el CV</a></li>
+					<!-- El correo no está escrito entero para que no lo recojan los bots;
+					     app.js lo arma. Sin JavaScript se lee igual. -->
+					<li><a data-correo="franco.pereira.fps.2000|gmail.com" href="#contacto">franco.pereira.fps.2000 (arroba) gmail.com</a></li>
+					<!-- Se muestran solo cuando tienen la dirección real (ver app.js). -->
+					<li><a href="https://www.linkedin.com/in/TU_LINKEDIN">LinkedIn</a></li>
+					<li><a href="https://github.com/PereiraFranco">GitHub</a></li>
+				</ul>
+			</div>
+		</section>
+	</main>
+
+	<footer class="pie">
+		<div class="marco">
+			<p>Franco Pereira, <span data-anio>2026</span>. Esta página no usa cookies ni carga nada de terceros. <a href="https://github.com/PereiraFranco/francopereira.cl">Su código está en GitHub</a>.</p>
+		</div>
+	</footer>
+
+	<script src="app.js"></script>
+</body>
+</html>

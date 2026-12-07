@@ -1,0 +1,1009 @@
+/*
+ * Portafolio para reclutadores.
+ *
+ * Misma familia que la página para clientes (sitio-plugins/): el gris azulado
+ * de fondo, la tinta, el azul de lápiz pasta y el amarillo de etiqueta, que se
+ * usa una sola vez, en la demo.
+ *
+ * Lo único llamativo es el diagrama del aislamiento entre visitantes: es lo
+ * más interesante del trabajo para quien contrata backend. La ficha técnica va
+ * en una hoja de cuaderno con renglones.
+ *
+ * Sin fuentes descargadas: Bahnschrift (Windows) y DIN (macOS) vienen con el
+ * sistema.
+ */
+
+:root {
+	--meson: #e6ecee;
+	--meson-hondo: #d6dfe2;
+	--papel: #ffffff;
+	--tinta: #1c1f26;
+	--tinta-suave: #4b525e;
+	--amarillo: #ffd31a;
+	--lapiz: #2346a0;
+	--renglon: #c9d6f2;
+	--linea: #c3ccd1;
+
+	--letrero: "Bahnschrift", "DIN Alternate", "DIN Condensed", "Arial Narrow", system-ui, sans-serif;
+	--texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+	/* Escala modular 1,25 sobre 17 px. */
+	--t-0: 0.875rem;
+	--t-1: 1.0625rem;
+	--t-2: 1.328rem;
+	--t-3: 1.66rem;
+	--t-4: 2.075rem;
+	--t-5: clamp(2.6rem, 6vw, 4.8rem);
+
+	--ancho: 72rem;
+	--aire: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--meson: #14171b;
+		--meson-hondo: #1b1f24;
+		--papel: #23272d;
+		--tinta: #ece9e3;
+		--tinta-suave: #b4b9c1;
+		--lapiz: #8ea9ff;
+		--renglon: #2f3a55;
+		--linea: #343a42;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--meson);
+	color: var(--tinta);
+	font: 400 var(--t-1) / 1.6 var(--texto);
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: var(--lapiz);
+	text-underline-offset: 0.18em;
+}
+
+a:hover {
+	text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+	outline: 3px solid var(--lapiz);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--letrero);
+	font-weight: 700;
+	line-height: 1.12;
+	letter-spacing: -0.01em;
+	margin: 0;
+}
+
+h2 {
+	font-size: var(--t-4);
+}
+
+h3 {
+	font-size: var(--t-2);
+}
+
+p {
+	margin: 0 0 1em;
+	max-width: 65ch;
+}
+
+.marco {
+	width: 100%;
+	max-width: var(--ancho);
+	margin: 0 auto;
+	padding: 0 var(--aire);
+}
+
+.saltar {
+	position: absolute;
+	left: 1rem;
+	top: -4rem;
+	padding: 0.6rem 1rem;
+	background: var(--papel);
+	z-index: 10;
+}
+
+.saltar:focus {
+	top: 1rem;
+}
+
+/* ------------------------------------------------------------- cabecera */
+
+.cabecera {
+	padding: 1.1rem 0;
+}
+
+.cabecera__fila {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	flex-wrap: wrap;
+}
+
+.marca {
+	font-family: var(--letrero);
+	font-weight: 700;
+	font-size: var(--t-2);
+	color: var(--tinta);
+	text-decoration: none;
+}
+
+.menu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.3rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.menu a {
+	color: var(--tinta-suave);
+	text-decoration: none;
+	font-size: var(--t-0);
+}
+
+.menu a:hover {
+	color: var(--tinta);
+	text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- botones */
+
+.botones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.75rem;
+}
+
+.boton {
+	display: inline-block;
+	padding: 0.8rem 1.25rem;
+	border: 2px solid var(--tinta);
+	border-radius: 6px;
+	color: var(--tinta);
+	font-weight: 600;
+	text-decoration: none;
+	line-height: 1.2;
+}
+
+.boton:hover {
+	background: var(--papel);
+	text-decoration: none;
+}
+
+.boton--principal {
+	background: var(--tinta);
+	color: var(--meson);
+}
+
+.boton--principal:hover {
+	background: var(--lapiz);
+	border-color: var(--lapiz);
+	color: #fff;
+}
+
+/* El CV es un enlace secundario: sin borde, para que no compita con la demo. */
+.boton--suave {
+	padding-inline: 0.35rem;
+	border-color: transparent;
+	color: var(--lapiz);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.boton--suave:hover {
+	background: transparent;
+	text-decoration-thickness: 2px;
+}
+
+/* El enlace al repositorio de cada proyecto: secundario, sin forma de botón. */
+.codigo {
+	align-self: flex-start;
+	justify-self: start;
+	font-size: var(--t-0);
+	font-weight: 600;
+	color: var(--lapiz);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.codigo:hover {
+	text-decoration-thickness: 2px;
+}
+
+/* ---------------------------------------------------------------- portada */
+
+.portada {
+	padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(3rem, 6vw, 5.5rem);
+}
+
+.portada__fila {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+	gap: clamp(2rem, 5vw, 4rem);
+	align-items: center;
+}
+
+.portada h1 {
+	font-size: var(--t-5);
+	line-height: 0.95;
+	letter-spacing: -0.02em;
+}
+
+.portada__rol {
+	font-family: var(--letrero);
+	font-size: var(--t-3);
+	line-height: 1.2;
+	margin: 0.75rem 0 1.25rem;
+	color: var(--lapiz);
+}
+
+.portada__parrafo {
+	color: var(--tinta-suave);
+}
+
+/*
+ * La ficha en hoja de cuaderno: renglones azules y el margen rojo de la
+ * izquierda. Los renglones son un degradado repetido al alto de la línea, así
+ * que cada fila cae sobre su renglón.
+ */
+.ficha {
+	--alto: 2rem;
+	background:
+		linear-gradient(90deg, transparent 2.6rem, #e2554f 2.6rem, #e2554f 2.7rem, transparent 2.7rem),
+		repeating-linear-gradient(180deg, transparent 0 calc(var(--alto) - 1px), var(--renglon) calc(var(--alto) - 1px) var(--alto)),
+		var(--papel);
+	/* Todo lo de adentro mide múltiplos exactos de --alto (relleno, título y
+	   cada línea de texto), y los renglones arrancan en 0: así cada línea cae
+	   justo encima de su renglón, también las que se parten en dos. */
+	background-position: 0 0, 0 0, 0 0;
+	border-radius: 4px;
+	box-shadow: 0 14px 30px -22px rgba(28, 31, 38, 0.55);
+	padding: var(--alto) 1.25rem var(--alto) 3.4rem;
+	line-height: var(--alto);
+}
+
+.ficha__titulo {
+	font-size: var(--t-2);
+	line-height: var(--alto);
+	height: var(--alto);
+	margin: 0;
+}
+
+.ficha__lista {
+	margin: 0;
+}
+
+.ficha__lista div {
+	display: grid;
+	grid-template-columns: 5.75rem minmax(0, 1fr);
+	gap: 0 0.75rem;
+}
+
+.ficha__lista dt {
+	font-weight: 700;
+	font-size: var(--t-0);
+}
+
+.ficha__lista dd {
+	margin: 0;
+	font-size: var(--t-0);
+	line-height: var(--alto);
+	color: var(--tinta-suave);
+}
+
+/* ------------------------------------------------------------- experiencia */
+
+.experiencia {
+	padding: clamp(3rem, 7vw, 6rem) 0;
+	border-top: 1px solid var(--linea);
+}
+
+.trayecto {
+	list-style: none;
+	margin: 1.75rem 0 0;
+	padding: 0;
+}
+
+.trayecto__paso {
+	display: grid;
+	grid-template-columns: 13rem minmax(0, 1fr);
+	gap: 0.4rem 2rem;
+	padding: 1.5rem 0;
+	border-top: 1px solid var(--linea);
+}
+
+.trayecto__fecha {
+	margin: 0;
+	padding-top: 0.2rem;
+	font-size: var(--t-0);
+	color: var(--tinta-suave);
+}
+
+.trayecto__lugar {
+	margin: 0.2rem 0 0.6rem;
+	color: var(--lapiz);
+	font-weight: 600;
+}
+
+.trayecto__cuerpo ul {
+	margin: 0.5rem 0 0;
+	padding-left: 1.2rem;
+}
+
+.trayecto__cuerpo li {
+	margin-bottom: 0.4rem;
+	color: var(--tinta-suave);
+	font-size: 0.97rem;
+	max-width: 70ch;
+}
+
+.trayecto__cuerpo p:last-child {
+	margin-bottom: 0;
+}
+
+.estudios {
+	max-width: none;
+	margin: 0;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--linea);
+	font-size: var(--t-0);
+	color: var(--tinta-suave);
+}
+
+/* ------------------------------------------------------------------ casos */
+
+.caso {
+	padding: clamp(3rem, 7vw, 6rem) 0;
+	border-top: 1px solid var(--linea);
+}
+
+.caso--alterno {
+	background: var(--meson-hondo);
+}
+
+.caso__cabeza {
+	margin-bottom: 2.5rem;
+}
+
+.caso__tipo {
+	display: inline-block;
+	font-size: var(--t-0);
+	font-weight: 600;
+	color: var(--lapiz);
+	border: 1.5px solid currentColor;
+	border-radius: 999px;
+	padding: 0.05rem 0.7rem;
+	margin-bottom: 0.9rem;
+}
+
+.caso__lead {
+	font-size: var(--t-2);
+	line-height: 1.5;
+	margin-top: 1rem;
+	max-width: 62ch;
+}
+
+.caso__grilla {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: start;
+}
+
+.caso__grilla--pareja {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.caso__texto h3 {
+	margin-bottom: 1rem;
+}
+
+.caso__lado {
+	display: grid;
+	gap: 1.5rem;
+	justify-items: start;
+}
+
+.problemas {
+	margin: 0;
+}
+
+.problemas div {
+	padding: 1rem 0;
+	border-top: 1px solid var(--linea);
+}
+
+.problemas dt {
+	font-weight: 700;
+	margin-bottom: 0.3rem;
+}
+
+.problemas dd {
+	margin: 0;
+	color: var(--tinta-suave);
+	font-size: 0.97rem;
+	max-width: 62ch;
+}
+
+.captura {
+	margin: 0;
+	width: 100%;
+}
+
+.captura img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	object-position: top left;
+	border: 1px solid var(--linea);
+	border-radius: 8px;
+	background: var(--papel);
+}
+
+.captura figcaption,
+.diagrama figcaption {
+	font-size: var(--t-0);
+	color: var(--tinta-suave);
+	margin-top: 0.5rem;
+}
+
+.datos {
+	list-style: none;
+	margin: clamp(2rem, 4vw, 3rem) 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
+}
+
+.datos li {
+	border-top: 2px solid var(--tinta);
+	padding-top: 0.75rem;
+	color: var(--tinta-suave);
+	font-size: 0.97rem;
+}
+
+.datos strong {
+	display: block;
+	color: var(--tinta);
+	font-family: var(--letrero);
+	font-size: var(--t-2);
+	margin-bottom: 0.2rem;
+}
+
+.pruebas {
+	margin: 0 0 2rem;
+	padding-left: 1.2rem;
+}
+
+.pruebas li {
+	margin-bottom: 0.75rem;
+	color: var(--tinta-suave);
+	max-width: 62ch;
+}
+
+.pruebas strong {
+	color: var(--tinta);
+}
+
+/* --------------------------------------------------------------- diagrama */
+
+.diagrama {
+	margin: 0;
+}
+
+/* En el teléfono el diagrama se desplaza de lado en vez de encogerse hasta
+   que la letra no se lea. */
+.diagrama__marco {
+	overflow-x: auto;
+	background: var(--papel);
+	border: 1px solid var(--linea);
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+.diagrama svg {
+	width: 100%;
+	min-width: 640px;
+	height: auto;
+	font-family: var(--texto);
+	font-size: 15px;
+}
+
+.d-fondo {
+	fill: var(--meson);
+}
+
+.d-nodo rect {
+	fill: var(--papel);
+	stroke: var(--tinta);
+	stroke-width: 1.5;
+}
+
+.d-nodo text {
+	fill: var(--tinta);
+	font-weight: 600;
+}
+
+.d-nodo--clave rect {
+	fill: var(--lapiz);
+	stroke: var(--lapiz);
+}
+
+.d-nodo--clave text {
+	fill: #fff;
+	font-weight: 500;
+	font-size: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+	.d-nodo--clave text {
+		fill: #10131a;
+	}
+}
+
+.d-linea path {
+	stroke: var(--tinta-suave);
+	stroke-width: 2;
+	fill: none;
+}
+
+.d-dato rect {
+	fill: var(--papel);
+	stroke: var(--linea);
+	stroke-width: 1.5;
+}
+
+.d-dato text {
+	fill: var(--tinta-suave);
+	font-size: 14px;
+}
+
+.d-dato .d-fuerte {
+	fill: var(--tinta);
+	font-weight: 700;
+	font-size: 15px;
+}
+
+.d-barrera path {
+	stroke: #c2412d;
+	stroke-width: 2;
+	stroke-dasharray: 7 6;
+}
+
+.d-barrera rect {
+	fill: var(--papel);
+	stroke: #c2412d;
+	stroke-width: 1.5;
+}
+
+.d-barrera text {
+	fill: #c2412d;
+	font-weight: 600;
+	font-size: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+	.d-barrera path,
+	.d-barrera rect {
+		stroke: #ff8a75;
+	}
+
+	.d-barrera text {
+		fill: #ff8a75;
+	}
+}
+
+/* La demo en etiqueta amarilla: lo único amarillo de la página. */
+.etiqueta {
+	position: relative;
+	background: var(--amarillo);
+	color: #1c1f26;
+	padding: 1.4rem 1.4rem 1.5rem 2rem;
+	border-radius: 4px 12px 12px 4px;
+	transform: rotate(-1deg);
+}
+
+.etiqueta::before {
+	content: "";
+	position: absolute;
+	left: 0.7rem;
+	top: 1.5rem;
+	width: 0.6rem;
+	height: 0.6rem;
+	border-radius: 50%;
+	background: var(--meson-hondo);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.etiqueta h3 {
+	font-size: var(--t-3);
+	margin-bottom: 0.5rem;
+}
+
+.etiqueta p {
+	color: #1c1f26;
+}
+
+.boton--tinta {
+	background: #1c1f26;
+	border-color: #1c1f26;
+	color: var(--amarillo);
+}
+
+.boton--tinta:hover {
+	background: #2346a0;
+	border-color: #2346a0;
+	color: #fff;
+}
+
+.etiqueta :focus-visible {
+	outline-color: #1c1f26;
+}
+
+/* -------------------------------------------------------- gráfico de barras */
+
+.grafico {
+	margin: 0;
+	width: 100%;
+	background: var(--papel);
+	border: 1px solid var(--linea);
+	border-radius: 8px;
+	padding: 1.25rem 1.25rem 0.75rem;
+}
+
+.grafico figcaption {
+	font-size: var(--t-0);
+	color: var(--tinta-suave);
+	margin-bottom: 0.75rem;
+}
+
+.barras {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+}
+
+.barras th,
+.barras td {
+	text-align: left;
+	padding: 0.55rem 0.4rem;
+	border-top: 1px solid var(--linea);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.barras thead th {
+	border-top: 0;
+	font-weight: 600;
+	color: var(--tinta-suave);
+	font-size: var(--t-0);
+}
+
+.barras td:nth-child(2) {
+	text-align: right;
+	padding-right: 1rem;
+}
+
+.barras td:last-child {
+	width: 55%;
+}
+
+.barra {
+	display: inline-block;
+	vertical-align: middle;
+	height: 0.7rem;
+	width: calc(var(--v) * 0.55%);
+	min-width: 2px;
+	max-width: calc(100% - 4.5rem);
+	margin-right: 0.5rem;
+	background: var(--lapiz);
+	border-radius: 2px;
+}
+
+.barra--baja {
+	background: var(--tinta-suave);
+}
+
+/* -------------------------------------------------------- otros proyectos */
+
+.otros {
+	padding: clamp(3rem, 7vw, 6rem) 0;
+	background: var(--meson-hondo);
+	border-top: 1px solid var(--linea);
+}
+
+.proyecto--grande {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: start;
+}
+
+.proyecto h3 {
+	margin-bottom: 0.75rem;
+}
+
+.proyecto--grande h3 {
+	font-size: var(--t-3);
+}
+
+.proyecto__lado {
+	display: grid;
+	gap: 1rem;
+}
+
+.proyecto__pila {
+	margin: 0;
+	font-size: var(--t-0);
+	font-weight: 600;
+	color: var(--tinta);
+}
+
+/* El recorrido de una orden de voz: pasos numerados unidos por una línea. */
+.flujo {
+	list-style: none;
+	counter-reset: paso;
+	margin: 0;
+	padding: 1.4rem 1.25rem;
+	background: var(--papel);
+	border: 1px solid var(--linea);
+	border-radius: 10px;
+}
+
+.flujo li {
+	counter-increment: paso;
+	position: relative;
+	padding: 0.2rem 0 1.25rem 2.9rem;
+	color: var(--tinta-suave);
+	font-size: 0.97rem;
+}
+
+.flujo li:last-child {
+	padding-bottom: 0.2rem;
+}
+
+.flujo li::before {
+	content: counter(paso);
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 2rem;
+	height: 2rem;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--lapiz);
+	color: var(--papel);
+	font-family: var(--letrero);
+	font-weight: 700;
+}
+
+.flujo li:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	left: calc(1rem - 1px);
+	top: 2.15rem;
+	bottom: 0.15rem;
+	width: 2px;
+	background: var(--renglon);
+}
+
+.flujo strong {
+	color: var(--tinta);
+}
+
+.proyectos {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.proyecto:not(.proyecto--grande) {
+	display: flex;
+	flex-direction: column;
+	border-top: 2px solid var(--tinta);
+	padding-top: 1.1rem;
+}
+
+.proyecto:not(.proyecto--grande) p:not(.caso__tipo):not(.proyecto__pila) {
+	color: var(--tinta-suave);
+	font-size: 0.97rem;
+}
+
+/* La pila queda abajo, alineada entre las columnas. */
+.proyecto:not(.proyecto--grande) .proyecto__pila {
+	margin-top: auto;
+}
+
+.proyecto:not(.proyecto--grande) .codigo {
+	margin-bottom: 0.75rem;
+}
+
+.proyecto .caso__tipo {
+	align-self: flex-start;
+}
+
+/* ----------------------------------------------------------------- método */
+
+.metodo {
+	padding: clamp(3rem, 7vw, 6rem) 0;
+	border-top: 1px solid var(--linea);
+}
+
+.metodo__grilla {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	margin-top: 1.5rem;
+	align-items: start;
+}
+
+.metodo__lead {
+	font-size: var(--t-2);
+	line-height: 1.5;
+}
+
+.metodo__lista {
+	margin: 0;
+}
+
+.metodo__lista div {
+	padding: 1rem 0;
+	border-top: 1px solid var(--linea);
+}
+
+.metodo__lista div:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.metodo__lista dt {
+	font-weight: 700;
+	margin-bottom: 0.3rem;
+}
+
+.metodo__lista dd {
+	margin: 0;
+	color: var(--tinta-suave);
+	font-size: 0.97rem;
+}
+
+/* --------------------------------------------------------------- contacto */
+
+.contacto {
+	padding: clamp(3rem, 7vw, 6rem) 0;
+	background: var(--tinta);
+	color: var(--meson);
+}
+
+.contacto a {
+	color: var(--meson);
+}
+
+.contacto :focus-visible {
+	outline-color: var(--meson);
+}
+
+.contacto__fila {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	gap: 2rem;
+	align-items: end;
+}
+
+.contacto h2 {
+	font-size: var(--t-5);
+	margin-bottom: 1rem;
+}
+
+.contacto__lista {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	font-family: var(--letrero);
+	font-size: var(--t-3);
+}
+
+.contacto__lista li {
+	padding: 0.4rem 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+	.contacto {
+		background: #0d0f12;
+		color: var(--tinta);
+	}
+
+	.contacto a {
+		color: var(--tinta);
+	}
+
+	.contacto__lista li {
+		border-top-color: rgba(255, 255, 255, 0.12);
+	}
+}
+
+.pie {
+	padding: 1.5rem 0 2.5rem;
+	font-size: var(--t-0);
+	color: var(--tinta-suave);
+}
+
+/* --------------------------------------------------------------- teléfono */
+
+@media (max-width: 900px) {
+	.portada__fila,
+	.caso__grilla,
+	.caso__grilla--pareja,
+	.metodo__grilla,
+	.contacto__fila,
+	.trayecto__paso,
+	.proyecto--grande,
+	.proyectos {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.datos {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.etiqueta {
+		transform: none;
+	}
+}
+
+@media (max-width: 420px) {
+	.ficha__lista div {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ficha__lista dd {
+		padding-left: 0.75rem;
+	}
+
+	.barras td:last-child {
+		width: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
