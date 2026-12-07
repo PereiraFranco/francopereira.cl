@@ -37,19 +37,23 @@
 
 	--ancho: 72rem;
 	--aire: clamp(1.25rem, 4vw, 2.5rem);
+
+	color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--meson: #14171b;
-		--meson-hondo: #1b1f24;
-		--papel: #23272d;
-		--tinta: #ece9e3;
-		--tinta-suave: #b4b9c1;
-		--lapiz: #8ea9ff;
-		--renglon: #2f3a55;
-		--linea: #343a42;
-	}
+/* El modo oscuro lo decide tema.js en data-tema: el del sistema, o el que se
+   eligió con el botón de la cabecera. Sin JavaScript la página queda en claro. */
+:root[data-tema="oscuro"] {
+	--meson: #14171b;
+	--meson-hondo: #1b1f24;
+	--papel: #23272d;
+	--tinta: #ece9e3;
+	--tinta-suave: #b4b9c1;
+	--lapiz: #8ea9ff;
+	--renglon: #2f3a55;
+	--linea: #343a42;
+
+	color-scheme: dark;
 }
 
 *,
@@ -174,6 +178,59 @@ p {
 .menu a:hover {
 	color: var(--tinta);
 	text-decoration: underline;
+}
+
+/* El menú y el botón de tema van juntos a la derecha. */
+.cabecera__fila nav {
+	margin-left: auto;
+}
+
+/* Botón de modo claro u oscuro. Escondido hasta que tema.js marca la página
+   con data-tema: sin JavaScript no haría nada. Muestra la luna en claro y el
+   sol en oscuro, es decir, el modo al que lleva. */
+.tema {
+	display: none;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 1px solid var(--linea);
+	border-radius: 6px;
+	background: transparent;
+	color: var(--tinta);
+	cursor: pointer;
+}
+
+[data-tema] .tema {
+	display: inline-grid;
+}
+
+.tema:hover {
+	background: var(--papel);
+}
+
+.tema svg {
+	grid-area: 1 / 1;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+[data-tema="claro"] .tema__sol,
+[data-tema="oscuro"] .tema__luna {
+	display: none;
+}
+
+/* En el teléfono el menú baja a su propia fila y el botón se queda arriba,
+   junto al nombre. */
+@media (max-width: 700px) {
+	.cabecera__fila nav {
+		order: 3;
+		flex-basis: 100%;
+		margin-left: 0;
+	}
 }
 
 /* ---------------------------------------------------------------- botones */
@@ -569,10 +626,8 @@ p {
 	font-size: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-	.d-nodo--clave text {
-		fill: #10131a;
-	}
+[data-tema="oscuro"] .d-nodo--clave text {
+	fill: #10131a;
 }
 
 .d-linea path {
@@ -616,15 +671,13 @@ p {
 	font-size: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-	.d-barrera path,
-	.d-barrera rect {
-		stroke: #ff8a75;
-	}
+[data-tema="oscuro"] .d-barrera path,
+[data-tema="oscuro"] .d-barrera rect {
+	stroke: #ff8a75;
+}
 
-	.d-barrera text {
-		fill: #ff8a75;
-	}
+[data-tema="oscuro"] .d-barrera text {
+	fill: #ff8a75;
 }
 
 /* La demo en etiqueta amarilla: lo único amarillo de la página. */
@@ -944,19 +997,23 @@ p {
 	border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-@media (prefers-color-scheme: dark) {
-	.contacto {
-		background: #0d0f12;
-		color: var(--tinta);
-	}
+/* El correo, en esta letra, es más ancho que un teléfono: se corta después de
+   la arroba (app.js pone ahí un <wbr>) y, si aun así no cabe, donde sea. */
+.contacto__lista a {
+	overflow-wrap: anywhere;
+}
 
-	.contacto a {
-		color: var(--tinta);
-	}
+[data-tema="oscuro"] .contacto {
+	background: #0d0f12;
+	color: var(--tinta);
+}
 
-	.contacto__lista li {
-		border-top-color: rgba(255, 255, 255, 0.12);
-	}
+[data-tema="oscuro"] .contacto a {
+	color: var(--tinta);
+}
+
+[data-tema="oscuro"] .contacto__lista li {
+	border-top-color: rgba(255, 255, 255, 0.12);
 }
 
 .pie {

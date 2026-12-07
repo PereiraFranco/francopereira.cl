@@ -4,8 +4,9 @@ Página personal: experiencia, proyectos con demo en vivo y otros proyectos de h
 infraestructura.
 
 Es una página estática hecha a mano: HTML, CSS y unas pocas líneas de JavaScript, sin
-build, sin dependencias y sin nada cargado de terceros. Se adapta al modo claro u oscuro
-del sistema y al ancho de la pantalla, del teléfono al escritorio.
+build, sin dependencias y sin nada cargado de terceros. Tiene modo claro y oscuro (sigue
+al sistema, o se elige con un botón) y se adapta al ancho de la pantalla, del teléfono
+al escritorio.
 
 ## Verla en local
 

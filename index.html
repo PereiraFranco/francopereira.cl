@@ -10,6 +10,7 @@
 	<meta name="description" content="Ingeniero de software con experiencia en Django, PostgreSQL, pipelines de datos en Google Cloud y plugins para WooCommerce. Proyectos con demo en vivo, firmware para ESP32, IA local y un home lab con Proxmox.">
 	<meta name="color-scheme" content="light dark">
 	<link rel="stylesheet" href="estilos.css">
+	<script src="tema.js"></script>
 	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232346A0'/%3E%3Cpath d='M8 9h16M8 15h16M8 21h10' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -27,6 +28,11 @@
 					<li><a href="#contacto">Contacto</a></li>
 				</ul>
 			</nav>
+			<!-- Lo maneja tema.js; sin JavaScript queda escondido. -->
+			<button class="tema" type="button" data-tema-boton aria-label="Modo oscuro" aria-pressed="false">
+				<svg class="tema__luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+				<svg class="tema__sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+			</button>
 		</div>
 	</header>
 

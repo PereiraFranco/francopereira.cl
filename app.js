@@ -35,13 +35,15 @@ const DEMO_URL = 'https://demo.francopereira.cl';
 	} );
 
 	// El correo viene partido en el HTML (usuario|dominio) para que no lo lean
-	// los bots que buscan direcciones en el texto de las páginas.
+	// los bots que buscan direcciones en el texto de las páginas. El <wbr>
+	// después de la arroba le da un punto de corte en el teléfono: entero, en la
+	// letra grande del contacto, es más ancho que la pantalla.
 	document.querySelectorAll( '[data-correo]' ).forEach( function ( a ) {
 		const partes = a.getAttribute( 'data-correo' ).split( '|' );
-		const correo = partes[ 0 ] + '@' + partes[ 1 ];
 
-		a.href = 'mailto:' + correo;
-		a.textContent = correo;
+		a.href = 'mailto:' + partes[ 0 ] + '@' + partes[ 1 ];
+		a.textContent = '';
+		a.append( partes[ 0 ] + '@', document.createElement( 'wbr' ), partes[ 1 ] );
 	} );
 
 	document.querySelectorAll( '[data-anio]' ).forEach( function ( el ) {
